@@ -1,5 +1,5 @@
 name: doorbell
-run-name: "doorbell for #${{ github.event.pull_request.number }}"
+run-name: "changed by the branch for #${{ github.event.pull_request.number }}"
 on:
   pull_request_review: { types: [submitted, dismissed] }
   pull_request_review_comment: { types: [created] }
