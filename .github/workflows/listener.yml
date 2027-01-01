@@ -1,0 +1,9 @@
+name: listener
+run-name: "listener after run ${{ github.event.workflow_run.id }}"
+on:
+  workflow_run: { workflows: [doorbell], types: [completed] }
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps: [{ run: "true" }]
