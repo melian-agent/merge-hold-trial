@@ -1,0 +1,10 @@
+name: token-review
+on:
+  workflow_dispatch: { inputs: { pull_request: { required: true, type: number } } }
+permissions: { pull-requests: write }
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", NUMBER: "${{ inputs.pull_request }}" }
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/reviews" -f event=REQUEST_CHANGES -f body=trial
